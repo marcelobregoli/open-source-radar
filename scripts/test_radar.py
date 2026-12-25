@@ -4104,7 +4104,10 @@ class ReadmeFactsTests(unittest.TestCase):
 
     def test_contributing_claim_rules_match_claims_workflow(self):
         root = Path(__file__).resolve().parent.parent
-        workflow = (root / ".github" / "workflows" / "claims.yml").read_text(encoding="utf-8")
+        workflow_path = root / ".github" / "workflows" / "claims.yml"
+        if not workflow_path.exists():
+            workflow_path = root / ".github" / "disabled-workflows" / "claims.yml"
+        workflow = workflow_path.read_text(encoding="utf-8")
         contributing = (root / "CONTRIBUTING.md").read_text(encoding="utf-8")
         max_claims = re.search(r'MAX_CLAIMS: "(\d+)"', workflow).group(1)
         stale_days = re.search(r'STALE_DAYS: "(\d+)"', workflow).group(1)
